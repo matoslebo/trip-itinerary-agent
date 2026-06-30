@@ -2,12 +2,10 @@
 
 import os
 from datetime import datetime
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 import requests
 from dotenv import load_dotenv
-
-from collections import Counter
 
 load_dotenv()
 
@@ -22,7 +20,9 @@ def get_weather_forecast(destination: str, days: int) -> dict:
         raise ValueError("Destination cannot be empty")
     if days < 1:
         raise ValueError("Days must be >= 1")
-    
+    if days > MAX_FORECAST_DAYS:
+        raise ValueError(f"Free tier supports max {MAX_FORECAST_DAYS} days, got {days}")
+
     # 2. Call API
     response = requests.get(
         OPENWEATHER_BASE_URL,
@@ -40,15 +40,11 @@ def get_weather_forecast(destination: str, days: int) -> dict:
     if response.status_code != 200:
         raise ValueError(f"OpenWeather API error: {response.status_code} {response.text}")
     
-    if days > MAX_FORECAST_DAYS:
-        raise ValueError(f"Free tier supports max {MAX_FORECAST_DAYS} days, got {days}")
-    
     data = response.json()
     
     if "list" not in data:
         raise ValueError(f"OpenWeather response missing 'list' field: {data}")    
 
-    
     # 4. Aggregate per-day
     data_by_date = defaultdict(list)
     for entry in data.get("list", []):
