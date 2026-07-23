@@ -1,0 +1,26 @@
+[
+    {
+        "name": "paris_short",
+        "destination": "Paris",
+        "days": 2,
+        "interests": ["museums", "food"]
+    },
+    {
+        "name": "tokyo_long",
+        "destination": "Tokyo",
+        "days": 5,
+        "interests": ["technology", "shopping", "culture"]
+    },
+    {
+        "name": "new_york_medium",
+        "destination": "New York",
+        "days": 4,
+        "interests": ["theater", "food", "sightseeing"]
+    },
+    {
+        "name": "rome_short",
+        "destination": "Rome",
+        "days": 1,
+        "interests": ["history"]
+    }
+]
