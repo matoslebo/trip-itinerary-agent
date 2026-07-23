@@ -3,6 +3,7 @@ from langchain_openai import ChatOpenAI
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import JsonOutputParser
 
+from app.agent.rules import find_violations
 from app.agent.state import TripState, MAX_ACTIVITIES_PER_DAY
 from app.agent.tools import get_weather_forecast
 from app.models.schemas import Itinerary
@@ -68,12 +69,7 @@ def critic_node(state: TripState) -> dict:
     """
     draft = state["draft_itinerary"]
 
-    violations = []
-    for day in draft["days"]:
-        if len(day["activities"]) > MAX_ACTIVITIES_PER_DAY:
-            violations.append(
-                f"Day {day['day']} has {len(day['activities'])} activities (max {MAX_ACTIVITIES_PER_DAY})"
-            )
+    violations = find_violations(draft)
 
     if violations:
         return {
